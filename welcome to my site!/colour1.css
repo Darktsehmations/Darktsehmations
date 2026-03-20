@@ -1,0 +1,15 @@
+.btn {
+    display: inline-block;
+    margin: 15px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background: #FFBF8C;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Epic Site</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        background: #0f2027;
+    }
+
+    /* PARTICLE CANVAS */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 30px;
+        background: rgba(0,0,0,0.6);
+    }
+
+    nav a {
+        color: white;
+        margin-left: 15px;
+        text-decoration: none;
+    }
+
+    /* CONTENT */
+    .hero {
+        margin-top: 100px;
+    }
+
+    h1 {
+        font-size: 3em;
+        animation: fadeIn 2s ease;
+    }
+
+    .btn {
+        display: inline-block;
+        margin: 15px;
+        padding: 12px 25px;
+        border-radius: 25px;
+        background: #00eaff;
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: white;
+    }
+
+    img {
+        max-width: 300px;
+        margin-top: 20px;
+        animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0);}
+        50% {transform: translateY(-15px);}
+        100% {transform: translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- AUDIO -->
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<nav>
+    <h2>MySite</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Welcome to Darktsehmations official website</h1>
+    <p>Now with sound & particles!</p>
+
+    <button class="btn" onclick="playClick()">Click Me 🔊</button>
+    <button class="btn" onclick="toggleMusic()">Toggle Music 🎵</button>
+
+    <br>
+    <img src="costume4 (2).png" alt="My Image">
+</div>
+
+<script>
+    // SOUND EFFECT
+    function playClick() {
+        document.getElementById("clickSound").play();
+    }
+
+    // MUSIC TOGGLE
+    let musicPlaying = false;
+    function toggleMusic() {
+        const music = document.getElementById("bgMusic");
+        if (musicPlaying) {
+            music.pause();
+        } else {
+            music.play();
+        }
+        musicPlaying = !musicPlaying;
+    }
+
+    // PARTICLES
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    for (let i = 0; i < 100; i++) {
+        particlesArray.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3,
+            speedX: Math.random() - 0.5,
+            speedY: Math.random() - 0.5
+        });
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particlesArray.forEach(p => {
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+        });
+
+        requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+
+    // RESIZE FIX
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+
+</body>
+</html>
