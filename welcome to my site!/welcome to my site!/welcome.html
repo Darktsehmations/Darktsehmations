@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darktsehmations Official Website</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+        background: #0f2027;
+    }
+
+    /* INTRO LOADER */
+    #loader {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: #0f2027;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 9999;
+        animation: fadeOut 1s ease 3s forwards;
+    }
+
+    .loader-text {
+        font-size: 2em;
+        animation: glow 1.5s infinite alternate;
+        color: #FFBF8C;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #FFBF8C; }
+        to { text-shadow: 0 0 25px #FFBF8C, 0 0 40px #FFBF8C; }
+    }
+
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    /* PARTICLES */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 20px;
+        background: rgba(0,0,0,0.6);
+        flex-wrap: wrap;
+    }
+
+    nav h2 {
+        margin: 0;
+        color: #FFBF8C;
+    }
+
+    nav a {
+        color: white;
+        margin-left: 15px;
+        text-decoration: none;
+    }
+
+    /* HERO */
+    .hero {
+        margin-top: 60px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+    }
+
+    p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    /* BUTTON */
+    .btn {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 25px;
+        border-radius: 25px;
+        background: #FFBF8C;
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn:hover {
+        background: white;
+    }
+
+    /* IMAGE */
+    img {
+        width: 90%;
+        max-width: 300px;
+        margin-top: 20px;
+        animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0);}
+        50% {transform: translateY(-15px);}
+        100% {transform: translateY(0);}
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 1.8em;
+        }
+        nav {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="loader">
+    <div class="loader-text">Darktsehmations</div>
+    <p>Loading Website...</p>
+</div>
+
+<canvas id="particles"></canvas>
+
+<!-- AUDIO -->
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Darktsehmations</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="hero">
+    <h1>Welcome to Darktsehmations Official Website ✨</h1>
+    <p>Animations, Art, and Cool Stuff!</p>
+
+    <button class="btn" onclick="playClick()">Click Me 🔊</button>
+    <button class="btn" onclick="toggleMusic()">Toggle Music 🎵</button>
+
+    <br>
+    <img src="costume4 (2).png" alt="My Image">
+</div>
+
+<script>
+    // SOUND
+    function playClick() {
+        document.getElementById("clickSound").play();
+    }
+
+    let musicPlaying = false;
+    function toggleMusic() {
+        const music = document.getElementById("bgMusic");
+        if (musicPlaying) {
+            music.pause();
+        } else {
+            music.play();
+        }
+        musicPlaying = !musicPlaying;
+    }
+
+    // PARTICLES
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    for (let i = 0; i < 80; i++) {
+        particlesArray.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3,
+            speedX: Math.random() - 0.5,
+            speedY: Math.random() - 0.5
+        });
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particlesArray.forEach(p => {
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            ctx.fillStyle = "#FFBF8C";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+        });
+
+        requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+
+</body>
+</html>
